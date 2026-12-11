@@ -1,0 +1,48 @@
+{
+  "name": "my-kdp-studio",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --host",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "@fontsource/abril-fatface": "^5.2.5",
+    "@fontsource/alex-brush": "^5.2.5",
+    "@fontsource/caveat": "^5.2.5",
+    "@fontsource/cinzel-decorative": "^5.2.5",
+    "@fontsource/cormorant-garamond": "^5.2.5",
+    "@fontsource/dancing-script": "^5.2.5",
+    "@fontsource/dm-sans": "^5.2.5",
+    "@fontsource/great-vibes": "^5.2.5",
+    "@fontsource/libre-baskerville": "^5.2.5",
+    "@fontsource/lora": "^5.2.5",
+    "@fontsource/montserrat": "^5.2.5",
+    "@fontsource/pacifico": "^5.2.5",
+    "@fontsource/patrick-hand": "^5.2.5",
+    "@fontsource/playfair-display": "^5.2.5",
+    "@fontsource/plus-jakarta-sans": "^5.2.5",
+    "@fontsource/quicksand": "^5.2.5",
+    "@pdf-lib/fontkit": "^1.1.1",
+    "dexie": "^4.0.11",
+    "jszip": "^3.10.1",
+    "lucide-react": "^0.487.0",
+    "pdf-lib": "^1.17.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.3",
+    "@types/react": "^19.0.12",
+    "@types/react-dom": "^19.0.4",
+    "@vitejs/plugin-react": "^4.3.4",
+    "fake-indexeddb": "^6.0.0",
+    "tailwindcss": "^4.1.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.6",
+    "vitest": "^3.1.1"
+  }
+}

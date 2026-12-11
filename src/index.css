@@ -1,0 +1,220 @@
+@import "tailwindcss";
+
+/* Bundled Commercial-Safe (SIL OFL / Apache 2.0) Typography Library */
+@import "@fontsource/playfair-display/400.css";
+@import "@fontsource/playfair-display/400-italic.css";
+@import "@fontsource/playfair-display/700.css";
+@import "@fontsource/cormorant-garamond/400.css";
+@import "@fontsource/cormorant-garamond/400-italic.css";
+@import "@fontsource/cormorant-garamond/600.css";
+@import "@fontsource/cormorant-garamond/700.css";
+@import "@fontsource/lora/400.css";
+@import "@fontsource/lora/400-italic.css";
+@import "@fontsource/lora/700.css";
+@import "@fontsource/libre-baskerville/400.css";
+@import "@fontsource/libre-baskerville/400-italic.css";
+@import "@fontsource/libre-baskerville/700.css";
+@import "@fontsource/plus-jakarta-sans/400.css";
+@import "@fontsource/plus-jakarta-sans/500.css";
+@import "@fontsource/plus-jakarta-sans/600.css";
+@import "@fontsource/plus-jakarta-sans/700.css";
+@import "@fontsource/dm-sans/400.css";
+@import "@fontsource/dm-sans/400-italic.css";
+@import "@fontsource/dm-sans/700.css";
+@import "@fontsource/quicksand/400.css";
+@import "@fontsource/quicksand/600.css";
+@import "@fontsource/quicksand/700.css";
+@import "@fontsource/caveat/400.css";
+@import "@fontsource/caveat/700.css";
+@import "@fontsource/patrick-hand/400.css";
+@import "@fontsource/dancing-script/400.css";
+@import "@fontsource/dancing-script/700.css";
+@import "@fontsource/pacifico/400.css";
+@import "@fontsource/great-vibes/400.css";
+@import "@fontsource/alex-brush/400.css";
+@import "@fontsource/cinzel-decorative/400.css";
+@import "@fontsource/cinzel-decorative/700.css";
+@import "@fontsource/abril-fatface/400.css";
+@import "@fontsource/montserrat/400.css";
+@import "@fontsource/montserrat/400-italic.css";
+@import "@fontsource/montserrat/700.css";
+
+/* ============================================================================
+   MY KDP STUDIO — FEMININE PASTEL PINK & LAVENDER EDITORIAL DESIGN TOKENS
+   Strict Palette: Pastel Pink, Soft Blush, Pale Lavender, Muted Lilac, Warm Cream,
+   Soft White, Subtle Plum Accents, Accessible Dark Plum Text. ZERO Blue Primaries.
+   ============================================================================ */
+
+:root,
+[data-theme="blush-atelier"] {
+  --studio-bg: #FFF7FB;
+  --studio-bg-soft: #FDF0F7;
+  --studio-surface: #FFFFFF;
+  --studio-cream: #FFF9FC;
+  --studio-blush: #FFEAF4;
+  --studio-blush-deep: #FBD3E6;
+  --studio-pink: #F9B1D3;
+  --studio-pink-strong: #EE6FAE;
+  --studio-rose: #D03A87;
+  --studio-rose-deep: #B82E73;
+  --studio-lavender-soft: #F5EFFD;
+  --studio-lavender: #E0D3F5;
+  --studio-lilac: #C9B4EC;
+  --studio-lilac-deep: #8F6FC4;
+  --studio-plum: #3A2347;
+  --studio-plum-secondary: #67507A;
+  --studio-plum-muted: #917AA0;
+  --studio-border-pink: #F8DAEB;
+  --studio-border-lavender: #E7DDF7;
+  --studio-shadow: 0 10px 30px -12px rgba(190, 70, 140, 0.16);
+  --studio-shadow-soft: 0 4px 16px -6px rgba(190, 70, 140, 0.11);
+
+  /* Semantic Status Tokens Harmonized with Feminine Palette */
+  --status-pass-bg: #EEF8F2;
+  --status-pass-border: #C4E5D2;
+  --status-pass-text: #2F6F51;
+  --status-warn-bg: #FEF5EB;
+  --status-warn-border: #F5D5B2;
+  --status-warn-text: #96571B;
+  --status-fail-bg: #FDECEF;
+  --status-fail-border: #F3B8C6;
+  --status-fail-text: #A53052;
+  --status-unknown-bg: #F3EFFB;
+  --status-unknown-border: #D9CCF0;
+  --status-unknown-text: #654C8B;
+}
+
+[data-theme="lavender-mist"] {
+  --studio-bg: #FAF7FE;
+  --studio-bg-soft: #F4EEFC;
+  --studio-surface: #FFFFFF;
+  --studio-cream: #FCF9FE;
+  --studio-blush: #FFEAF5;
+  --studio-blush-deep: #F7D0E8;
+  --studio-pink: #F2ADD2;
+  --studio-pink-strong: #E56AAE;
+  --studio-rose: #C9368A;
+  --studio-rose-deep: #AF2B76;
+  --studio-lavender-soft: #F0E9FC;
+  --studio-lavender: #D9CBF2;
+  --studio-lilac: #BCA6E6;
+  --studio-lilac-deep: #8566BC;
+  --studio-border-pink: #F3D9EA;
+  --studio-border-lavender: #E1D5F5;
+}
+
+[data-theme="warm-petal"] {
+  --studio-bg: #FFF8FA;
+  --studio-bg-soft: #FEF0F5;
+  --studio-surface: #FFFFFF;
+  --studio-cream: #FFFAFB;
+  --studio-blush: #FFEBF2;
+  --studio-blush-deep: #FBD2E2;
+  --studio-pink: #FBB0CB;
+  --studio-pink-strong: #F06C9F;
+  --studio-rose: #D43C7C;
+  --studio-rose-deep: #BC2F69;
+  --studio-lavender-soft: #F6F0FC;
+  --studio-lavender: #E3D6F4;
+  --studio-lilac: #CDB8EA;
+  --studio-lilac-deep: #9575C4;
+  --studio-border-pink: #F9DAE6;
+  --studio-border-lavender: #E9DFF5;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background-color: var(--studio-bg);
+    color: var(--studio-plum);
+    -webkit-tap-highlight-color: rgba(249, 177, 211, 0.3);
+    overscroll-behavior-y: none;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: "Cormorant Garamond", "Playfair Display", Georgia, serif;
+    letter-spacing: -0.01em;
+  }
+
+  .font-script-accent {
+    font-family: "Dancing Script", cursive;
+  }
+
+  /* Accessible feminine rose-lilac focus ring — never default browser blue */
+  *:focus-visible {
+    outline: 2px solid var(--studio-rose);
+    outline-offset: 2px;
+  }
+
+  input,
+  select,
+  textarea {
+    accent-color: var(--studio-rose);
+  }
+}
+
+/* Custom Pastel Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--studio-bg-soft);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--studio-lavender);
+  border-radius: 999px;
+  border: 2px solid var(--studio-bg-soft);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--studio-pink);
+}
+
+/* Reusable Editorial Surfaces & Interactive Helpers */
+.studio-card {
+  background-color: var(--studio-surface);
+  border: 1px solid var(--studio-border-pink);
+  border-radius: 1.25rem;
+  box-shadow: var(--studio-shadow-soft);
+}
+
+.studio-card-cream {
+  background-color: var(--studio-cream);
+  border: 1px solid var(--studio-border-lavender);
+  border-radius: 1.25rem;
+  box-shadow: var(--studio-shadow-soft);
+}
+
+.studio-glass {
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.studio-dot-backdrop {
+  background-color: var(--studio-bg-soft);
+  background-image: radial-gradient(var(--studio-border-lavender) 1px, transparent 1px);
+  background-size: 18px 18px;
+}
+
+/* iPad / Touch Safe Interaction Area */
+.canvas-touch-surface {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+@media (pointer: coarse) {
+  .touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
