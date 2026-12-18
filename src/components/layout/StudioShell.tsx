@@ -21,7 +21,12 @@ import {
 import { useStudio } from '../../state/StudioContext';
 import type { StudioModuleId } from '../../types/studio';
 import { StudioButton, StudioBadge } from '../ui/Primitives';
-import { ButterflyAccent, FlowerDivider } from '../ui/Accents';
+import {
+  ButterflyAccent,
+  ButterflyDivider,
+  FlowerAccent,
+  FlowerDivider,
+} from '../ui/Accents';
 import { GlitterSettingsMenu } from '../ui/GlitterSettingsMenu';
 
 interface NavGroup {
@@ -137,8 +142,9 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
     <div className="min-h-screen flex flex-col lg:flex-row bg-[var(--studio-bg)] text-[var(--studio-plum)]">
       {/* Desktop Persistent Editorial Sidebar */}
       <aside className="hidden lg:flex lg:flex-col lg:w-64 xl:w-72 shrink-0 bg-white border-r border-[var(--studio-border-pink)] h-screen sticky top-0">
-        <div className="relative px-5 py-5 border-b border-[var(--studio-border-pink)] bg-[var(--studio-cream)]">
-          <ButterflyAccent className="absolute top-3 right-4 w-9 h-8 rotate-[12deg] opacity-90" />
+        <div className="relative overflow-hidden px-5 py-5 border-b border-[var(--studio-border-pink)] bg-[var(--studio-cream)]">
+          <ButterflyAccent className="pointer-events-none absolute top-3 right-4 w-9 h-8 rotate-[12deg] opacity-90" />
+          <FlowerAccent className="pointer-events-none absolute top-10 right-2.5 w-4 h-4 opacity-70" />
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-2xl bg-[var(--studio-blush)] border border-[var(--studio-border-pink)] flex items-center justify-center text-[var(--studio-rose)] shadow-xs">
               <BookOpen className="w-5 h-5" />
@@ -184,7 +190,7 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
 
         {/* Local Persistence & Manual Save Footer */}
         <div className="p-4 border-t border-[var(--studio-border-pink)] bg-[var(--studio-cream)] space-y-2">
-          <FlowerDivider className="mb-1 opacity-80" />
+          <ButterflyDivider className="mb-1 opacity-85" />
           <div className="flex items-center justify-between text-xs">
             <span className="text-[var(--studio-plum-secondary)] flex items-center gap-1.5">
               {saveStatus === 'saved' ? (
@@ -222,8 +228,11 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             <Menu className="w-5 h-5" />
           </button>
           <div className="min-w-0">
-            <div className="font-editorial text-xl font-bold leading-none text-[var(--studio-plum)] truncate">
-              My KDP Studio
+            <div className="flex items-center gap-1.5">
+              <div className="font-editorial text-xl font-bold leading-none text-[var(--studio-plum)] truncate">
+                My KDP Studio
+              </div>
+              <FlowerAccent className="w-4 h-4 shrink-0 opacity-85" />
             </div>
             <div className="text-xs text-[var(--studio-plum-muted)] truncate mt-0.5">
               {activeProject ? activeProject.title : 'Personal Publishing Atelier'}
@@ -264,7 +273,8 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
             className="w-80 max-w-[85vw] bg-white h-full flex flex-col border-r border-[var(--studio-border-pink)] shadow-2xl"
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="px-5 py-4 bg-[var(--studio-cream)] border-b border-[var(--studio-border-pink)] flex items-center justify-between">
+            <div className="relative overflow-hidden px-5 py-4 bg-[var(--studio-cream)] border-b border-[var(--studio-border-pink)] flex items-center justify-between">
+              <ButterflyAccent className="pointer-events-none absolute top-2 right-14 w-8 h-7 rotate-[10deg] opacity-70" />
               <div className="flex items-center gap-2.5">
                 <div className="w-9 h-9 rounded-xl bg-[var(--studio-blush)] text-[var(--studio-rose)] flex items-center justify-center">
                   <BookOpen className="w-5 h-5" />
@@ -305,7 +315,8 @@ export function StudioShell({ children }: { children: React.ReactNode }) {
 
             {renderNavLinks()}
 
-            <div className="p-4 border-t border-[var(--studio-border-pink)] bg-[var(--studio-cream)]">
+            <div className="p-4 border-t border-[var(--studio-border-pink)] bg-[var(--studio-cream)] space-y-2">
+              <FlowerDivider className="opacity-80" />
               <StudioBadge tone="lavender">iPad & Desktop Compatible</StudioBadge>
             </div>
           </div>

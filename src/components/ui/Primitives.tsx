@@ -1,6 +1,11 @@
 import React from 'react';
 import { X, AlertTriangle, CheckCircle2, Info, Sparkles } from 'lucide-react';
-import { ButterflyAccent, FlowerAccent } from './Accents';
+import {
+  ButterflyAccent,
+  FloralSprigAccent,
+  FlowerAccent,
+  LavenderBlossomAccent,
+} from './Accents';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
   variant?: 'primary' | 'secondary' | 'lavender' | 'ghost' | 'danger' | 'outline';
@@ -135,8 +140,11 @@ export function StudioModal({
         className={`w-full ${maxWidth} max-h-[90vh] flex flex-col bg-white rounded-3xl border border-[var(--studio-border-pink)] shadow-2xl overflow-hidden`}
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-start justify-between gap-4 px-6 py-5 bg-[var(--studio-cream)] border-b border-[var(--studio-border-pink)]">
-          <div>
+        <div className="relative overflow-hidden flex items-start justify-between gap-4 px-6 py-5 bg-[var(--studio-cream)] border-b border-[var(--studio-border-pink)]">
+          {!blocking && (
+            <FloralSprigAccent className="pointer-events-none absolute -bottom-2 right-12 w-24 h-16 opacity-35" />
+          )}
+          <div className="relative">
             <h2 className="text-2xl font-semibold text-[var(--studio-plum)]">{title}</h2>
             {subtitle && (
               <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">{subtitle}</p>
@@ -147,7 +155,7 @@ export function StudioModal({
               type="button"
               onClick={onClose}
               aria-label="Close dialog"
-              className="p-2 rounded-full text-[var(--studio-plum-muted)] hover:bg-[var(--studio-blush)] hover:text-[var(--studio-plum)] cursor-pointer"
+              className="relative p-2 rounded-full text-[var(--studio-plum-muted)] hover:bg-[var(--studio-blush)] hover:text-[var(--studio-plum)] cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
@@ -230,7 +238,9 @@ export function EmptyState({
   return (
     <div className="relative overflow-hidden studio-card-cream p-10 text-center flex flex-col items-center justify-center">
       <FlowerAccent className="pointer-events-none absolute top-3 right-4 w-8 h-8 opacity-60" />
+      <LavenderBlossomAccent className="pointer-events-none absolute bottom-3 right-5 w-7 h-7 opacity-45" />
       <ButterflyAccent className="pointer-events-none absolute bottom-3 left-5 w-10 h-9 -rotate-12 opacity-60" />
+      <FloralSprigAccent className="pointer-events-none absolute -top-1 left-2 w-20 h-14 -scale-x-100 opacity-35" />
       <div className="w-14 h-14 rounded-2xl bg-[var(--studio-blush)] text-[var(--studio-rose)] flex items-center justify-center mb-4 border border-[var(--studio-border-pink)]">
         {icon ?? <Sparkles className="w-6 h-6" />}
       </div>

@@ -8,6 +8,7 @@ import { useSyncExternalStore } from 'react';
 export type GlitterLength = 'short' | 'medium' | 'long';
 export type GlitterThickness = 'thin' | 'medium' | 'thick';
 export type GlitterColorMode = 'pink' | 'lavender' | 'gold' | 'rainbow' | 'custom';
+export type GlitterSoundVolume = 'soft' | 'medium' | 'loud';
 
 export interface GlitterPrefs {
   enabled: boolean;
@@ -15,6 +16,8 @@ export interface GlitterPrefs {
   thickness: GlitterThickness;
   colorMode: GlitterColorMode;
   customColor: string;
+  soundEnabled: boolean;
+  soundVolume: GlitterSoundVolume;
 }
 
 const STORAGE_KEY = 'mykdp.glitterTrail.v1';
@@ -31,6 +34,8 @@ export function defaultGlitterPrefs(): GlitterPrefs {
     thickness: 'medium',
     colorMode: 'pink',
     customColor: '#D03A87',
+    soundEnabled: false,
+    soundVolume: 'medium',
   };
 }
 
@@ -54,6 +59,10 @@ function load(): GlitterPrefs {
         ? (parsed.colorMode as GlitterColorMode)
         : defaults.colorMode,
       customColor: /^#[0-9a-fA-F]{6}$/.test(parsed.customColor ?? '') ? (parsed.customColor as string) : defaults.customColor,
+      soundEnabled: typeof parsed.soundEnabled === 'boolean' ? parsed.soundEnabled : defaults.soundEnabled,
+      soundVolume: (['soft', 'medium', 'loud'] as const).includes(parsed.soundVolume as GlitterSoundVolume)
+        ? (parsed.soundVolume as GlitterSoundVolume)
+        : defaults.soundVolume,
     };
   } catch {
     return defaults;

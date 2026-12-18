@@ -33,6 +33,7 @@ import {
   StudioModal,
   StudioSelect,
 } from '../../components/ui/Primitives';
+import { FloralSprigAccent, MiniButterflyAccent } from '../../components/ui/Accents';
 
 export function CoverStudioModule() {
   const {
@@ -312,11 +313,13 @@ export function CoverStudioModule() {
   return (
     <div className="space-y-4">
       {/* Specialized Cover Studio Header & KDP Spec Bar */}
-      <section className="studio-card p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <section className="relative overflow-hidden studio-card p-4 sm:p-5 space-y-4">
+        <FloralSprigAccent className="pointer-events-none absolute -top-2 right-4 w-24 h-16 opacity-25 hidden md:block" />
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-3xl font-bold text-[var(--studio-plum)]">Cover Studio</h1>
+              <MiniButterflyAccent className="w-6 h-5 rotate-6 opacity-80 shrink-0" />
               {latestCoverReport && (
                 <StudioBadge
                   tone={

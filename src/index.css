@@ -218,3 +218,23 @@
     min-width: 44px;
   }
 }
+
+@keyframes studioGentleFloat {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(14deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(11deg);
+  }
+}
+
+.studio-butterfly-float {
+  animation: studioGentleFloat 5.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .studio-butterfly-float {
+    animation: none;
+  }
+}

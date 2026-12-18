@@ -41,6 +41,7 @@ import {
   StudioInput,
   StudioSelect,
 } from '../../components/ui/Primitives';
+import { MiniButterflyAccent } from '../../components/ui/Accents';
 
 type ExportScope =
   | 'cover-full-wrap'
@@ -495,7 +496,10 @@ export function ExportCenterModule() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--studio-plum)]">Export Center</h1>
+          <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2">
+            Export Center
+            <MiniButterflyAccent className="w-6 h-5 -rotate-6 opacity-80 shrink-0" />
+          </h1>
           <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
             Generate real KDP print-ready PDFs (with embedded fonts), 300 DPI PNG/JPEG/WebP files, batch ZIP bundles, and iPad ↔ Desktop project packages.
           </p>

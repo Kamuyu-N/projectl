@@ -31,6 +31,7 @@ import {
   StudioButton,
   StudioSelect,
 } from '../../components/ui/Primitives';
+import { ButterflyDivider, FloralSprigAccent } from '../../components/ui/Accents';
 
 export function SettingsModule() {
   const {
@@ -155,8 +156,9 @@ export function SettingsModule() {
       </div>
 
       {/* Theme Preferences (Strictly Pastel Pink & Lavender Variants) */}
-      <section className="studio-card p-6 space-y-4">
-        <div className="flex items-center gap-2 text-lg font-editorial font-bold text-[var(--studio-plum)]">
+      <section className="relative overflow-hidden studio-card p-6 space-y-4">
+        <FloralSprigAccent className="pointer-events-none absolute -top-1 right-3 w-24 h-16 opacity-35 hidden sm:block" />
+        <div className="relative flex items-center gap-2 text-lg font-editorial font-bold text-[var(--studio-plum)]">
           <Palette className="w-5 h-5 text-[var(--studio-rose)]" />
           Feminine Atelier Palette Preference
         </div>
@@ -490,6 +492,8 @@ export function SettingsModule() {
           </div>
         </div>
       </section>
+
+      <ButterflyDivider className="opacity-80" />
 
       {/* Application Information & Privacy */}
       <section className="studio-card p-6 space-y-2">

@@ -29,7 +29,7 @@ export function CreateProjectModal({
   const [trimSizeId, setTrimSizeId] = useState(settings.defaultTrimSizeId);
   const [customTrimWidthIn, setCustomTrimWidthIn] = useState(6);
   const [customTrimHeightIn, setCustomTrimHeightIn] = useState(9);
-  const [pageCount, setPageCount] = useState(120);
+  const [pageCountInput, setPageCountInput] = useState('120');
   const [paperType, setPaperType] = useState<PaperType>('white');
   const [inkType, setInkType] = useState<InkType>('bw');
   const [bleed, setBleed] = useState(true);
@@ -42,6 +42,9 @@ export function CreateProjectModal({
   const trimW = trimSizeId === 'custom' ? customTrimWidthIn : selectedTrim.widthIn;
   const trimH = trimSizeId === 'custom' ? customTrimHeightIn : selectedTrim.heightIn;
   const limits = getKdpPageCountLimits(bindingType, inkType);
+  const parsedPageCount = parseInt(pageCountInput, 10);
+  const isValidPageCount = /^\d+$/.test(pageCountInput.trim()) && parsedPageCount >= 1;
+  const effectivePageCount = isValidPageCount ? parsedPageCount : 1;
   const previewGeom = calculateKdpCoverGeometry({
     coverType:
       bindingType === 'ebook'
@@ -52,14 +55,14 @@ export function CreateProjectModal({
     bindingType,
     trimWidthIn: trimW,
     trimHeightIn: trimH,
-    pageCount,
+    pageCount: effectivePageCount,
     paperType,
     inkType,
   });
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!title.trim()) return;
+    if (!title.trim() || !isValidPageCount) return;
     setSubmitting(true);
     try {
       const created = await createProject({
@@ -74,7 +77,7 @@ export function CreateProjectModal({
         customTrimWidthIn: trimSizeId === 'custom' ? customTrimWidthIn : undefined,
         customTrimHeightIn: trimSizeId === 'custom' ? customTrimHeightIn : undefined,
         bindingType,
-        pageCount,
+        pageCount: parsedPageCount,
         paperType,
         inkType,
         bleed,
@@ -82,6 +85,7 @@ export function CreateProjectModal({
       });
       setTitle('');
       setSubtitle('');
+      setPageCountInput('120');
       setCreativeBrief('');
       setDescription('');
       onCreated?.(created.id);
@@ -107,7 +111,7 @@ export function CreateProjectModal({
             variant="primary"
             type="submit"
             form="create-book-form"
-            disabled={!title.trim() || submitting}
+            disabled={!title.trim() || !isValidPageCount || submitting}
           >
             <Sparkles className="w-4 h-4" />
             {submitting ? 'Creating Studio…' : 'Create Book Project'}
@@ -214,9 +218,8 @@ export function CreateProjectModal({
                 onChange={(e) => {
                   const next = e.target.value as BindingType;
                   setBindingType(next);
-                  if (next === 'hardcover') {
-                    if (!selectedTrim.supportsHardcover) setTrimSizeId('6x9');
-                    if (pageCount < 75) setPageCount(100);
+                  if (next === 'hardcover' && !selectedTrim.supportsHardcover) {
+                    setTrimSizeId('6x9');
                   }
                 }}
               >
@@ -242,15 +245,42 @@ export function CreateProjectModal({
 
             <div>
               <label className="block text-xs font-medium text-[var(--studio-plum-secondary)] mb-1">
-                Page Count ({limits.min}–{limits.max})
+                Page Count (Custom)
               </label>
               <StudioInput
                 type="number"
+                inputMode="numeric"
                 min={1}
-                max={2000}
-                value={pageCount}
-                onChange={(e) => setPageCount(Math.max(1, Number(e.target.value) || 24))}
+                step={1}
+                placeholder="e.g., 120"
+                value={pageCountInput}
+                onChange={(e) => {
+                  const raw = e.target.value;
+                  if (raw === '') {
+                    setPageCountInput('');
+                    return;
+                  }
+                  setPageCountInput(raw.replace(/[^\d]/g, ''));
+                }}
+                onBlur={() => {
+                  if (isValidPageCount) {
+                    setPageCountInput(String(parsedPageCount));
+                  }
+                }}
               />
+              {!isValidPageCount ? (
+                <p className="text-[11px] text-[var(--status-fail-text)] mt-1">
+                  Enter any custom page count (at least 1).
+                </p>
+              ) : parsedPageCount < limits.min || parsedPageCount > limits.max ? (
+                <p className="text-[11px] text-[var(--status-warn-text)] mt-1">
+                  Custom count set · KDP standard for this format is {limits.min}–{limits.max} pp.
+                </p>
+              ) : (
+                <p className="text-[11px] text-[var(--studio-plum-muted)] mt-1">
+                  Any custom count · KDP standard: {limits.min}–{limits.max} pp
+                </p>
+              )}
             </div>
 
             {trimSizeId === 'custom' && (

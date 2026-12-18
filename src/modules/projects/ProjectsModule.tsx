@@ -1,4 +1,4 @@
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   Plus,
   Search,
@@ -36,6 +36,7 @@ import {
   StudioTextarea,
 } from '../../components/ui/Primitives';
 import { CreateProjectModal } from './CreateProjectModal';
+import { FloralSprigAccent, LavenderBlossomAccent } from '../../components/ui/Accents';
 import { exportProjectPackageBlob, importProjectPackageFile } from '../../lib/transfer/packageManager';
 import { triggerBrowserDownload } from '../../lib/export/download';
 import { formatBytes } from '../../lib/image/analysis';
@@ -61,7 +62,14 @@ export function ProjectsModule() {
   const [showArchived, setShowArchived] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<BookProject | null>(null);
   const [transferBusy, setTransferBusy] = useState(false);
+  const [pageCountInput, setPageCountInput] = useState(String(activeProject?.pageCount ?? 120));
   const importInputRef = useRef<HTMLInputElement>(null);
+
+  useEffect(() => {
+    if (activeProject) {
+      setPageCountInput(String(activeProject.pageCount));
+    }
+  }, [activeProject?.id, activeProject?.pageCount]);
 
   const filtered = projects.filter((p) => {
     if (Boolean(p.archived) !== showArchived) return false;
@@ -171,7 +179,10 @@ export function ProjectsModule() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--studio-plum)]">Book Projects</h1>
+          <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2">
+            Book Projects
+            <LavenderBlossomAccent className="w-6 h-6 opacity-85 shrink-0" />
+          </h1>
           <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
             Dedicated workspace for every journal, planner, coloring book, activity book, and illustrated book.
           </p>
@@ -464,8 +475,9 @@ export function ProjectsModule() {
               </div>
 
               {/* KDP Print & Trim Settings */}
-              <div className="p-4 rounded-2xl bg-[var(--studio-cream)] border border-[var(--studio-border-lavender)] space-y-4">
-                <div className="text-sm font-semibold text-[var(--studio-plum)]">
+              <div className="relative overflow-hidden p-4 rounded-2xl bg-[var(--studio-cream)] border border-[var(--studio-border-lavender)] space-y-4">
+                <FloralSprigAccent className="pointer-events-none absolute -top-2 right-2 w-24 h-16 opacity-30 hidden sm:block" />
+                <div className="relative text-sm font-semibold text-[var(--studio-plum)]">
                   KDP Trim Size, Binding &amp; Paper Configuration
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
@@ -494,15 +506,36 @@ export function ProjectsModule() {
                     </StudioSelect>
                   </div>
                   <div>
-                    <label className="block text-xs text-[var(--studio-plum-secondary)] mb-1">Page Count</label>
+                    <label className="block text-xs text-[var(--studio-plum-secondary)] mb-1">
+                      Page Count (Custom)
+                    </label>
                     <StudioInput
                       type="number"
+                      inputMode="numeric"
                       min={1}
-                      max={2000}
-                      value={activeProject.pageCount}
-                      onChange={(e) =>
-                        handleFieldChange('pageCount', Math.max(1, Number(e.target.value) || 24))
-                      }
+                      step={1}
+                      value={pageCountInput}
+                      onChange={(e) => {
+                        const raw = e.target.value;
+                        if (raw === '') {
+                          setPageCountInput('');
+                          return;
+                        }
+                        const digits = raw.replace(/[^\d]/g, '');
+                        setPageCountInput(digits);
+                        const parsed = parseInt(digits, 10);
+                        if (Number.isInteger(parsed) && parsed >= 1) {
+                          handleFieldChange('pageCount', parsed);
+                        }
+                      }}
+                      onBlur={() => {
+                        const parsed = parseInt(pageCountInput, 10);
+                        if (/^\d+$/.test(pageCountInput.trim()) && parsed >= 1) {
+                          setPageCountInput(String(parsed));
+                        } else {
+                          setPageCountInput(String(activeProject.pageCount));
+                        }
+                      }}
                     />
                   </div>
                   <div>

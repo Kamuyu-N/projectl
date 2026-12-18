@@ -1,13 +1,15 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Sparkles, X } from 'lucide-react';
+import { Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import {
   setGlitterPrefs,
   useGlitterPrefs,
   glitterPalette,
   type GlitterColorMode,
   type GlitterLength,
+  type GlitterSoundVolume,
   type GlitterThickness,
 } from '../../state/glitterPrefs';
+import { playGlitterPreviewBurst, unlockGlitterAudio } from '../../lib/audio/glitterSound';
 
 function Segmented<T extends string>({
   label,
@@ -113,7 +115,7 @@ export function GlitterSettingsMenu() {
         <div
           role="dialog"
           aria-label="Glitter trail settings"
-          className="absolute right-0 top-full mt-2 z-50 w-[min(21rem,calc(100vw-2rem))] rounded-3xl bg-white border border-[var(--studio-border-pink)] shadow-2xl p-5 space-y-4"
+          className="absolute right-0 top-full mt-2 z-50 w-[min(21rem,calc(100vw-2rem))] max-h-[calc(100vh-5.5rem)] overflow-y-auto rounded-3xl bg-white border border-[var(--studio-border-pink)] shadow-2xl p-5 space-y-4"
         >
           <div className="flex items-start justify-between gap-3">
             <div>
@@ -140,7 +142,11 @@ export function GlitterSettingsMenu() {
               type="checkbox"
               role="switch"
               checked={prefs.enabled}
-              onChange={(e) => setGlitterPrefs({ enabled: e.target.checked })}
+              onChange={(e) => {
+                const next = e.target.checked;
+                setGlitterPrefs({ enabled: next });
+                if (next && prefs.soundEnabled) unlockGlitterAudio();
+              }}
               className="w-5 h-5"
               aria-label="Turn glitter trail on or off"
             />
@@ -222,6 +228,51 @@ export function GlitterSettingsMenu() {
                 ))}
                 <span className="text-[11px] text-[var(--studio-plum-muted)] ml-1">sparkle colors</span>
               </div>
+            </div>
+
+            <div className="pt-2 border-t border-[var(--studio-border-pink)] space-y-3">
+              <label className="flex items-center justify-between gap-3 p-3 rounded-2xl bg-[var(--studio-cream)] border border-[var(--studio-border-lavender)] cursor-pointer">
+                <span className="flex items-center gap-2 text-xs font-semibold text-[var(--studio-plum)]">
+                  {prefs.soundEnabled ? (
+                    <Volume2 className="w-4 h-4 text-[var(--studio-rose)] shrink-0" />
+                  ) : (
+                    <VolumeX className="w-4 h-4 text-[var(--studio-plum-muted)] shrink-0" />
+                  )}
+                  <span>{prefs.soundEnabled ? 'Glitter sound is on' : 'Glitter sound is off'}</span>
+                </span>
+                <input
+                  type="checkbox"
+                  role="switch"
+                  checked={prefs.soundEnabled}
+                  onChange={(e) => {
+                    const next = e.target.checked;
+                    setGlitterPrefs({ soundEnabled: next });
+                    if (next) {
+                      unlockGlitterAudio();
+                      playGlitterPreviewBurst(prefs.soundVolume);
+                    }
+                  }}
+                  className="w-5 h-5"
+                  aria-label="Turn glitter sound on or off"
+                />
+              </label>
+
+              {prefs.soundEnabled && (
+                <Segmented<GlitterSoundVolume>
+                  label="Sound volume"
+                  value={prefs.soundVolume}
+                  onChange={(soundVolume) => {
+                    setGlitterPrefs({ soundVolume });
+                    unlockGlitterAudio();
+                    playGlitterPreviewBurst(soundVolume);
+                  }}
+                  options={[
+                    { value: 'soft', label: 'Soft' },
+                    { value: 'medium', label: 'Medium' },
+                    { value: 'loud', label: 'Bright' },
+                  ]}
+                />
+              )}
             </div>
           </div>
 

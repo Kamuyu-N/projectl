@@ -23,6 +23,7 @@ import {
   StudioSelect,
   StudioTextarea,
 } from '../../components/ui/Primitives';
+import { ButterflyAccent, LavenderBlossomAccent } from '../../components/ui/Accents';
 
 function CharacterRefThumb({
   asset,
@@ -245,7 +246,10 @@ export function SeriesStudioModule() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--studio-plum)]">Series Studio</h1>
+          <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2">
+            Series Studio
+            <ButterflyAccent className="w-7 h-6 rotate-6 opacity-85 shrink-0" />
+          </h1>
           <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
             Maintain cohesive palettes, multi-font combinations, character references, cover layouts, and design rules across every book in a series.
           </p>
@@ -497,8 +501,9 @@ export function SeriesStudioModule() {
               </div>
 
               {/* Cover Template Capture & Decorative Elements */}
-              <div className="p-4 rounded-2xl bg-[var(--studio-blush)]/45 border border-[var(--studio-border-pink)] flex flex-wrap items-center justify-between gap-3">
-                <div className="space-y-0.5">
+              <div className="relative overflow-hidden p-4 rounded-2xl bg-[var(--studio-blush)]/45 border border-[var(--studio-border-pink)] flex flex-wrap items-center justify-between gap-3">
+                <LavenderBlossomAccent className="pointer-events-none absolute -bottom-2 right-2 w-10 h-10 opacity-35" />
+                <div className="relative space-y-0.5">
                   <div className="text-sm font-semibold text-[var(--studio-plum)] flex items-center gap-2">
                     <Layers className="w-4 h-4 text-[var(--studio-rose)]" />
                     Series Cover Template ({current.coverTemplateLayers.length} saved layers)

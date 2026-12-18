@@ -16,7 +16,15 @@ import { useStudio, useAssetBlobUrl } from '../../state/StudioContext';
 import { PROJECT_STATUSES, resolveTrimDimensions } from '../../lib/kdp/specs';
 import type { ArtworkAsset, BookProject, ProjectStatus } from '../../types/studio';
 import { StudioBadge, StudioButton, EmptyState } from '../../components/ui/Primitives';
-import { BookAccent, ButterflyAccent, FlowerAccent, FlowerDivider } from '../../components/ui/Accents';
+import {
+  BookAccent,
+  ButterflyAccent,
+  FloralSprigAccent,
+  FlowerAccent,
+  FlowerDivider,
+  LavenderBlossomAccent,
+  MiniButterflyAccent,
+} from '../../components/ui/Accents';
 import { CreateProjectModal } from '../projects/CreateProjectModal';
 
 function ArtworkMiniCard({ asset, onClick }: { asset: ArtworkAsset; onClick: () => void }) {
@@ -114,13 +122,15 @@ export function DashboardModule() {
           className="pointer-events-none absolute -bottom-24 right-44 w-64 h-64 rounded-full bg-[var(--studio-lavender-soft)] opacity-80 blur-2xl"
         />
 
-        {/* Subtle decorative accents: butterfly, flowers, and a book (large screens only) */}
-        <div aria-hidden="true" className="pointer-events-none absolute top-3 right-6 hidden lg:block w-56 h-20">
-          <ButterflyAccent className="absolute top-0 right-4 w-14 h-12 rotate-[14deg] opacity-90" />
-          <BookAccent className="absolute top-1 right-24 w-10 h-8 -rotate-6 opacity-80" />
-          <FlowerAccent className="absolute top-9 right-[4.5rem] w-6 h-6 opacity-75" />
-          <FlowerAccent className="absolute top-12 right-2 w-5 h-5 opacity-65" />
+        {/* Subtle decorative accents: butterflies, flowers, and a book */}
+        <div aria-hidden="true" className="pointer-events-none absolute top-3 right-5 hidden sm:block w-64 h-24">
+          <ButterflyAccent className="studio-butterfly-float absolute top-0 right-4 w-14 h-12 opacity-90" />
+          <MiniButterflyAccent className="absolute top-1 right-36 w-7 h-6 -rotate-12 opacity-75" />
+          <BookAccent className="absolute top-2 right-24 w-10 h-8 -rotate-6 opacity-80" />
+          <FlowerAccent className="absolute top-10 right-[4.75rem] w-6 h-6 opacity-80" />
+          <LavenderBlossomAccent className="absolute top-11 right-1 w-7 h-7 opacity-75" />
         </div>
+        <FloralSprigAccent className="pointer-events-none absolute -bottom-2 -left-2 w-28 h-20 opacity-35" />
 
         <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
@@ -252,9 +262,13 @@ export function DashboardModule() {
       </section>
 
       {/* Project Status Pipeline Strip */}
-      <section className="studio-card-cream p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2 mb-3.5">
-          <h2 className="text-xl font-semibold text-[var(--studio-plum)]">Project Status Overview</h2>
+      <section className="relative overflow-hidden studio-card-cream p-5">
+        <FloralSprigAccent className="pointer-events-none absolute -top-2 right-28 w-24 h-16 opacity-30 hidden sm:block" />
+        <div className="relative flex flex-wrap items-center justify-between gap-2 mb-3.5">
+          <h2 className="text-xl font-semibold text-[var(--studio-plum)] flex items-center gap-2">
+            <FlowerAccent className="w-5 h-5 opacity-85 shrink-0" />
+            Project Status Overview
+          </h2>
           <button
             type="button"
             onClick={() => setActiveModule('projects')}
@@ -282,7 +296,10 @@ export function DashboardModule() {
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-6">
         <section className="xl:col-span-2 space-y-4">
           <div className="flex items-center justify-between">
-            <h2 className="text-2xl font-semibold text-[var(--studio-plum)]">Recent Book Projects</h2>
+            <h2 className="text-2xl font-semibold text-[var(--studio-plum)] flex items-center gap-2">
+              Recent Book Projects
+              <MiniButterflyAccent className="w-6 h-5 rotate-6 opacity-80 shrink-0" />
+            </h2>
             <StudioButton variant="secondary" size="sm" onClick={() => setCreateOpen(true)}>
               <Plus className="w-4 h-4" />
               New Book
@@ -441,7 +458,8 @@ export function DashboardModule() {
 
           <section className="studio-card p-5 space-y-3.5">
             <div className="flex items-center justify-between">
-              <h2 className="text-xl font-semibold text-[var(--studio-plum)]">
+              <h2 className="text-xl font-semibold text-[var(--studio-plum)] flex items-center gap-1.5">
+                <LavenderBlossomAccent className="w-5 h-5 opacity-85 shrink-0" />
                 Recently Imported Artwork
               </h2>
               <button

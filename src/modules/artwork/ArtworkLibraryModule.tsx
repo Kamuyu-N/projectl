@@ -30,6 +30,7 @@ import {
 import { formatBytes } from '../../lib/image/analysis';
 import { triggerBrowserDownload } from '../../lib/export/download';
 import { resolveTrimDimensions } from '../../lib/kdp/specs';
+import { ButterflyAccent, FloralSprigAccent } from '../../components/ui/Accents';
 
 export const ARTWORK_CATEGORIES: ArtworkCategory[] = [
   'Cover artwork',
@@ -756,12 +757,14 @@ export function ArtworkLibraryModule() {
             handleFiles(e.dataTransfer.files);
           }
         }}
-        className={`rounded-3xl border-2 border-dashed p-6 transition-all ${
+        className={`relative overflow-hidden rounded-3xl border-2 border-dashed p-6 transition-all ${
           dragActive
             ? 'border-[var(--studio-rose)] bg-[var(--studio-blush)]'
             : 'border-[var(--studio-border-lavender)] bg-[var(--studio-cream)]'
         }`}
       >
+        <ButterflyAccent className="pointer-events-none absolute top-2.5 right-3.5 w-9 h-8 rotate-12 opacity-60 hidden sm:block" />
+        <FloralSprigAccent className="pointer-events-none absolute -bottom-2 left-2 w-24 h-16 opacity-35" />
         <input
           ref={fileInputRef}
           type="file"

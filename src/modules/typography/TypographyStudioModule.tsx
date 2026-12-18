@@ -22,6 +22,7 @@ import {
   StudioSelect,
   StudioTextarea,
 } from '../../components/ui/Primitives';
+import { FloralSprigAccent, MiniButterflyAccent } from '../../components/ui/Accents';
 
 export function TypographyStudioModule() {
   const {
@@ -274,7 +275,9 @@ export function TypographyStudioModule() {
           </div>
 
           {/* Live Feminine Book Cover Mockup Card */}
-          <div className="lg:col-span-7 rounded-3xl border border-[var(--studio-border-pink)] bg-gradient-to-br from-[#FDF8FA] via-[#FCEBF1] to-[#F3EEFB] p-8 flex flex-col items-center justify-center text-center space-y-3 shadow-inner">
+          <div className="relative overflow-hidden lg:col-span-7 rounded-3xl border border-[var(--studio-border-pink)] bg-gradient-to-br from-[#FDF8FA] via-[#FCEBF1] to-[#F3EEFB] p-8 flex flex-col items-center justify-center text-center space-y-3 shadow-inner">
+            <MiniButterflyAccent className="pointer-events-none absolute top-4 right-5 w-9 h-8 rotate-12 opacity-70" />
+            <FloralSprigAccent className="pointer-events-none absolute -bottom-2 left-2 w-28 h-20 opacity-45" />
             <div
               className="text-sm uppercase tracking-[0.22em] text-[var(--studio-lilac-deep)]"
               style={{ fontFamily: `"${authorFont}", sans-serif` }}

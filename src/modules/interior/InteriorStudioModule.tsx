@@ -39,6 +39,7 @@ import {
   StudioModal,
   StudioSelect,
 } from '../../components/ui/Primitives';
+import { FloralSprigAccent, FlowerAccent } from '../../components/ui/Accents';
 
 export function InteriorStudioModule() {
   const {
@@ -228,11 +229,13 @@ export function InteriorStudioModule() {
   return (
     <div className="space-y-4">
       {/* Top Interior Studio Header */}
-      <section className="studio-card p-4 sm:p-5 space-y-4">
-        <div className="flex flex-wrap items-start justify-between gap-4">
+      <section className="relative overflow-hidden studio-card p-4 sm:p-5 space-y-4">
+        <FloralSprigAccent className="pointer-events-none absolute -top-2 right-4 w-24 h-16 opacity-25 hidden md:block" />
+        <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-3xl font-bold text-[var(--studio-plum)]">Interior Studio</h1>
+              <FlowerAccent className="w-5 h-5 opacity-85 shrink-0" />
               <StudioBadge tone="lavender">
                 {pages.length} Designed Page{pages.length === 1 ? '' : 's'} (Target: {activeProject.pageCount} pp)
               </StudioBadge>

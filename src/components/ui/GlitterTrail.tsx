@@ -6,6 +6,7 @@ import {
   glitterPalette,
   useGlitterPrefs,
 } from '../../state/glitterPrefs';
+import { playGlitterSparkle, unlockGlitterAudio } from '../../lib/audio/glitterSound';
 
 interface Particle {
   x: number;
@@ -48,6 +49,7 @@ export function GlitterTrail() {
 
     const particles: Particle[] = [];
     let last: { x: number; y: number } | null = null;
+    let soundDistAccum = 0;
     let raf = 0;
     let lastFrame = 0;
     let dpr = 1;
@@ -154,6 +156,18 @@ export function GlitterTrail() {
             spawn(last.x + (dx * s) / steps, last.y + (dy * s) / steps);
           }
         }
+        if (cfg.soundEnabled) {
+          soundDistAccum += dist;
+          if (soundDistAccum >= 32) {
+            soundDistAccum = 0;
+            playGlitterSparkle({
+              volume: cfg.soundVolume,
+              xRatio: x / Math.max(1, window.innerWidth),
+              speed: dist,
+              thickness: cfg.thickness,
+            });
+          }
+        }
       } else {
         spawn(x, y);
       }
@@ -163,6 +177,7 @@ export function GlitterTrail() {
 
     const onLeave = () => {
       last = null;
+      soundDistAccum = 0;
     };
 
     window.addEventListener('pointermove', onMove, { passive: true });
@@ -187,6 +202,20 @@ export function GlitterTrail() {
       if (canvas && ctx) ctx.clearRect(0, 0, canvas.width, canvas.height);
     }
   }, [prefs.enabled]);
+
+  // Unlock browser Web Audio on the first user gesture when glitter sound is enabled across reloads.
+  useEffect(() => {
+    if (!prefs.enabled || !prefs.soundEnabled) return;
+    const unlock = () => {
+      unlockGlitterAudio();
+    };
+    window.addEventListener('pointerdown', unlock, { passive: true, once: true });
+    window.addEventListener('keydown', unlock, { passive: true, once: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, [prefs.enabled, prefs.soundEnabled]);
 
   return (
     <canvas
