@@ -22,6 +22,14 @@ import type { ComplianceReportRecord } from '../../types/studio';
 import { CoverRejectionModal } from '../../components/compliance/CoverRejectionModal';
 import { ValidationReportView } from '../../components/compliance/ValidationReportView';
 import { EmptyState, StudioBadge, StudioButton } from '../../components/ui/Primitives';
+import {
+  FloralVineAccent,
+  FlowerAccent,
+  FlowerBouquetAccent,
+  LavenderBlossomAccent,
+  MiniButterflyAccent,
+  SwallowtailButterflyAccent,
+} from '../../components/ui/Accents';
 
 const POLICY_CHECKLIST_ITEMS = [
   {
@@ -186,8 +194,10 @@ export function ComplianceModule() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--studio-plum)]">
+          <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2 flex-wrap">
             KDP Compliance &amp; Quality Assurance
+            <FlowerAccent className="w-6 h-6 opacity-85 shrink-0" />
+            <MiniButterflyAccent className="studio-butterfly-float-alt w-6 h-5 opacity-80 shrink-0" />
           </h1>
           <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
             Strict technical checks for covers, uploaded cover files, interiors, fonts, resolution, and publishing readiness for{' '}
@@ -364,6 +374,22 @@ export function ComplianceModule() {
               pixel dimensions, 300 DPI, aspect ratio, and sharpness) from validating a complete{' '}
               <strong>print-ready cover PDF</strong> or editable Cover Studio layout.
             </p>
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden xl:flex flex-col items-center justify-center gap-1.5 pt-3 opacity-80 select-none"
+          >
+            <div className="flex items-center gap-5 -mb-2">
+              <MiniButterflyAccent className="studio-butterfly-float-alt w-6 h-5 opacity-85" />
+              <SwallowtailButterflyAccent className="studio-butterfly-float w-8 h-7 opacity-85" />
+            </div>
+            <div className="flex items-end gap-2">
+              <FlowerAccent className="w-6 h-6 mb-2 opacity-85" />
+              <FlowerBouquetAccent className="w-36 h-28" />
+              <LavenderBlossomAccent className="w-7 h-7 mb-2 opacity-85" />
+            </div>
+            <FloralVineAccent className="w-56 h-8 opacity-75" />
           </div>
         </aside>
       </div>

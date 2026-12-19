@@ -19,11 +19,14 @@ import { StudioBadge, StudioButton, EmptyState } from '../../components/ui/Primi
 import {
   BookAccent,
   ButterflyAccent,
+  FloralGarlandDivider,
   FloralSprigAccent,
+  FloralVineAccent,
   FlowerAccent,
-  FlowerDivider,
+  FlowerBouquetAccent,
   LavenderBlossomAccent,
   MiniButterflyAccent,
+  SwallowtailButterflyAccent,
 } from '../../components/ui/Accents';
 import { CreateProjectModal } from '../projects/CreateProjectModal';
 
@@ -122,15 +125,22 @@ export function DashboardModule() {
           className="pointer-events-none absolute -bottom-24 right-44 w-64 h-64 rounded-full bg-[var(--studio-lavender-soft)] opacity-80 blur-2xl"
         />
 
-        {/* Subtle decorative accents: butterflies, flowers, and a book */}
-        <div aria-hidden="true" className="pointer-events-none absolute top-3 right-5 hidden sm:block w-64 h-24">
+        {/* Rich pastel butterflies, flowers, and book accents */}
+        <div aria-hidden="true" className="pointer-events-none absolute top-2 right-4 hidden sm:block w-80 h-32">
           <ButterflyAccent className="studio-butterfly-float absolute top-0 right-4 w-14 h-12 opacity-90" />
-          <MiniButterflyAccent className="absolute top-1 right-36 w-7 h-6 -rotate-12 opacity-75" />
+          <SwallowtailButterflyAccent className="studio-butterfly-float-alt absolute top-1 right-48 w-11 h-10 opacity-85" />
+          <MiniButterflyAccent className="studio-butterfly-float absolute top-11 right-36 w-7 h-6 opacity-80" />
           <BookAccent className="absolute top-2 right-24 w-10 h-8 -rotate-6 opacity-80" />
-          <FlowerAccent className="absolute top-10 right-[4.75rem] w-6 h-6 opacity-80" />
-          <LavenderBlossomAccent className="absolute top-11 right-1 w-7 h-7 opacity-75" />
+          <FlowerAccent className="absolute top-10 right-[4.75rem] w-6 h-6 opacity-85" />
+          <LavenderBlossomAccent className="absolute top-11 right-1 w-7 h-7 opacity-85" />
+          <FlowerAccent className="absolute top-16 right-16 w-5 h-5 opacity-75" />
+          <FloralSprigAccent className="absolute top-8 right-36 w-24 h-16 -scale-x-100 opacity-50" />
         </div>
-        <FloralSprigAccent className="pointer-events-none absolute -bottom-2 -left-2 w-28 h-20 opacity-35" />
+        <MiniButterflyAccent className="studio-butterfly-float-alt pointer-events-none absolute top-3 left-3 w-6 h-5 opacity-60 hidden sm:block" />
+        <FlowerBouquetAccent className="pointer-events-none absolute -bottom-3 -left-2 w-36 h-26 opacity-55" />
+        <FlowerAccent className="pointer-events-none absolute bottom-12 left-28 w-5 h-5 opacity-45 hidden sm:block" />
+        <FlowerBouquetAccent className="pointer-events-none absolute -bottom-3 right-1 w-32 h-24 -scale-x-100 opacity-45 hidden sm:block" />
+        <SwallowtailButterflyAccent className="studio-butterfly-float pointer-events-none absolute bottom-16 right-10 w-8 h-7 opacity-50 hidden lg:block" />
 
         <div className="relative flex flex-col lg:flex-row lg:items-center justify-between gap-6">
           <div className="space-y-2.5 max-w-2xl">
@@ -197,9 +207,12 @@ export function DashboardModule() {
       {/* Quick Access Studio Cards */}
       <section aria-label="Quick studio access">
         <div className="flex items-center justify-between mb-3">
-          <h2 className="text-2xl font-semibold text-[var(--studio-plum)]">Quick Studio Access</h2>
+          <h2 className="text-2xl font-semibold text-[var(--studio-plum)] flex items-center gap-2">
+            Quick Studio Access
+            <SwallowtailButterflyAccent className="w-7 h-6 rotate-6 opacity-85 shrink-0" />
+          </h2>
         </div>
-        <FlowerDivider className="mb-4 -mt-1" />
+        <FloralGarlandDivider className="mb-4 -mt-1" />
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3.5">
           {[
             {
@@ -263,7 +276,11 @@ export function DashboardModule() {
 
       {/* Project Status Pipeline Strip */}
       <section className="relative overflow-hidden studio-card-cream p-5">
-        <FloralSprigAccent className="pointer-events-none absolute -top-2 right-28 w-24 h-16 opacity-30 hidden sm:block" />
+        <FloralSprigAccent className="pointer-events-none absolute -top-2 right-28 w-28 h-18 opacity-45 hidden sm:block" />
+        <MiniButterflyAccent className="studio-butterfly-float-alt pointer-events-none absolute top-2 right-52 w-6 h-5 opacity-75 hidden md:block" />
+        <SwallowtailButterflyAccent className="studio-butterfly-float pointer-events-none absolute top-1 right-6 w-8 h-7 opacity-70 hidden sm:block" />
+        <FlowerAccent className="pointer-events-none absolute -bottom-2 left-2 w-8 h-8 opacity-50" />
+        <LavenderBlossomAccent className="pointer-events-none absolute -bottom-2 right-2 w-9 h-9 opacity-50" />
         <div className="relative flex flex-wrap items-center justify-between gap-2 mb-3.5">
           <h2 className="text-xl font-semibold text-[var(--studio-plum)] flex items-center gap-2">
             <FlowerAccent className="w-5 h-5 opacity-85 shrink-0" />
@@ -414,12 +431,27 @@ export function DashboardModule() {
               })}
             </div>
           )}
+
+          {recentProjects.length > 0 && recentProjects.length <= 4 && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden xl:flex items-center justify-center gap-3 pt-3 opacity-85 select-none"
+            >
+              <FlowerBouquetAccent className="w-32 h-24 opacity-80" />
+              <MiniButterflyAccent className="studio-butterfly-float-alt w-7 h-6 opacity-85" />
+              <FloralVineAccent className="w-56 h-9 opacity-85" />
+              <SwallowtailButterflyAccent className="studio-butterfly-float w-8 h-7 opacity-85" />
+              <FlowerBouquetAccent className="w-32 h-24 -scale-x-100 opacity-80" />
+            </div>
+          )}
         </section>
 
         {/* Right Column: Recently Edited Designs & Recently Imported Artwork */}
         <div className="space-y-6">
-          <section className="studio-card p-5 space-y-3.5">
-            <div className="flex items-center justify-between">
+          <section className="relative overflow-hidden studio-card p-5 space-y-3.5">
+            <FloralSprigAccent className="pointer-events-none absolute -bottom-2 right-1 w-24 h-16 -scale-x-100 opacity-45" />
+            <MiniButterflyAccent className="studio-butterfly-float pointer-events-none absolute top-3 right-3 w-6 h-5 opacity-70" />
+            <div className="relative flex items-center justify-between">
               <h2 className="text-xl font-semibold text-[var(--studio-plum)] flex items-center gap-2">
                 <Layers className="w-4 h-4 text-[var(--studio-rose)]" />
                 Recently Edited Designs
@@ -456,8 +488,10 @@ export function DashboardModule() {
             )}
           </section>
 
-          <section className="studio-card p-5 space-y-3.5">
-            <div className="flex items-center justify-between">
+          <section className="relative overflow-hidden studio-card p-5 space-y-3.5">
+            <FloralSprigAccent className="pointer-events-none absolute -bottom-2 left-1 w-24 h-16 opacity-40" />
+            <ButterflyAccent className="studio-butterfly-float-alt pointer-events-none absolute -bottom-1 right-2 w-9 h-8 opacity-55" />
+            <div className="relative flex items-center justify-between">
               <h2 className="text-xl font-semibold text-[var(--studio-plum)] flex items-center gap-1.5">
                 <LavenderBlossomAccent className="w-5 h-5 opacity-85 shrink-0" />
                 Recently Imported Artwork

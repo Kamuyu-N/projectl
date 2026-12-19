@@ -30,7 +30,15 @@ import {
 import { formatBytes } from '../../lib/image/analysis';
 import { triggerBrowserDownload } from '../../lib/export/download';
 import { resolveTrimDimensions } from '../../lib/kdp/specs';
-import { ButterflyAccent, FloralSprigAccent } from '../../components/ui/Accents';
+import {
+  ButterflyAccent,
+  FloralSprigAccent,
+  FlowerAccent,
+  FlowerBouquetAccent,
+  LavenderBlossomAccent,
+  MiniButterflyAccent,
+  SwallowtailButterflyAccent,
+} from '../../components/ui/Accents';
 
 export const ARTWORK_CATEGORIES: ArtworkCategory[] = [
   'Cover artwork',
@@ -732,7 +740,11 @@ export function ArtworkLibraryModule() {
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--studio-plum)]">Artwork Library</h1>
+          <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2">
+            Artwork Library
+            <FlowerAccent className="w-6 h-6 opacity-85 shrink-0" />
+            <MiniButterflyAccent className="studio-butterfly-float-alt w-6 h-5 opacity-85 shrink-0" />
+          </h1>
           <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
             Upload artwork from your external image generators (PNG, JPEG, WebP, SVG). Originals are always preserved untouched.
           </p>
@@ -763,8 +775,11 @@ export function ArtworkLibraryModule() {
             : 'border-[var(--studio-border-lavender)] bg-[var(--studio-cream)]'
         }`}
       >
-        <ButterflyAccent className="pointer-events-none absolute top-2.5 right-3.5 w-9 h-8 rotate-12 opacity-60 hidden sm:block" />
-        <FloralSprigAccent className="pointer-events-none absolute -bottom-2 left-2 w-24 h-16 opacity-35" />
+        <ButterflyAccent className="studio-butterfly-float pointer-events-none absolute top-2 right-3 w-10 h-9 opacity-75 hidden sm:block" />
+        <SwallowtailButterflyAccent className="studio-butterfly-float-alt pointer-events-none absolute top-2 left-3 w-8 h-7 opacity-65 hidden sm:block" />
+        <LavenderBlossomAccent className="pointer-events-none absolute top-11 right-12 w-6 h-6 opacity-50 hidden md:block" />
+        <FloralSprigAccent className="pointer-events-none absolute -bottom-2 left-2 w-28 h-18 opacity-45" />
+        <FlowerBouquetAccent className="pointer-events-none absolute -bottom-3 right-2 w-32 h-24 -scale-x-100 opacity-45 hidden sm:block" />
         <input
           ref={fileInputRef}
           type="file"

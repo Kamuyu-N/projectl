@@ -31,7 +31,16 @@ import {
   StudioButton,
   StudioSelect,
 } from '../../components/ui/Primitives';
-import { ButterflyDivider, FloralSprigAccent } from '../../components/ui/Accents';
+import {
+  ButterflyAccent,
+  FloralGarlandDivider,
+  FloralSprigAccent,
+  FlowerAccent,
+  FlowerBouquetAccent,
+  LavenderBlossomAccent,
+  MiniButterflyAccent,
+  SwallowtailButterflyAccent,
+} from '../../components/ui/Accents';
 
 export function SettingsModule() {
   const {
@@ -149,7 +158,11 @@ export function SettingsModule() {
   return (
     <div className="space-y-6 max-w-5xl">
       <div>
-        <h1 className="text-3xl font-bold text-[var(--studio-plum)]">Studio Settings &amp; Backups</h1>
+        <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2 flex-wrap">
+          Studio Settings &amp; Backups
+          <FlowerAccent className="w-6 h-6 opacity-85 shrink-0" />
+          <ButterflyAccent className="studio-butterfly-float w-7 h-6 opacity-85 shrink-0" />
+        </h1>
         <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
           Personal publishing defaults, pastel palette preferences, local IndexedDB storage, and iPad ↔ HP Desktop project transfer.
         </p>
@@ -157,7 +170,9 @@ export function SettingsModule() {
 
       {/* Theme Preferences (Strictly Pastel Pink & Lavender Variants) */}
       <section className="relative overflow-hidden studio-card p-6 space-y-4">
-        <FloralSprigAccent className="pointer-events-none absolute -top-1 right-3 w-24 h-16 opacity-35 hidden sm:block" />
+        <FloralSprigAccent className="pointer-events-none absolute -top-1 right-3 w-28 h-18 opacity-45 hidden sm:block" />
+        <SwallowtailButterflyAccent className="studio-butterfly-float-alt pointer-events-none absolute top-2 right-32 w-8 h-7 opacity-65 hidden md:block" />
+        <LavenderBlossomAccent className="pointer-events-none absolute -bottom-2 left-2 w-7 h-7 opacity-40" />
         <div className="relative flex items-center gap-2 text-lg font-editorial font-bold text-[var(--studio-plum)]">
           <Palette className="w-5 h-5 text-[var(--studio-rose)]" />
           Feminine Atelier Palette Preference
@@ -375,8 +390,11 @@ export function SettingsModule() {
       </div>
 
       {/* Cross-Device Transfer (iPad <-> HP Desktop) & Local Storage */}
-      <section className="studio-card-cream p-6 space-y-5">
-        <div className="flex flex-wrap items-center justify-between gap-3">
+      <section className="relative overflow-hidden studio-card-cream p-6 space-y-5">
+        <FlowerBouquetAccent className="pointer-events-none absolute -bottom-3 right-2 w-32 h-24 -scale-x-100 opacity-45 hidden sm:block" />
+        <MiniButterflyAccent className="studio-butterfly-float pointer-events-none absolute bottom-14 right-28 w-7 h-6 opacity-60 hidden md:block" />
+        <FloralSprigAccent className="pointer-events-none absolute -bottom-2 left-2 w-24 h-16 opacity-40" />
+        <div className="relative flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2 text-xl font-editorial font-bold text-[var(--studio-plum)]">
             <HardDrive className="w-5 h-5 text-[var(--studio-rose)]" />
             Local Storage, Backup &amp; iPad ↔ HP Desktop Transfer
@@ -493,7 +511,7 @@ export function SettingsModule() {
         </div>
       </section>
 
-      <ButterflyDivider className="opacity-80" />
+      <FloralGarlandDivider className="opacity-85" />
 
       {/* Application Information & Privacy */}
       <section className="studio-card p-6 space-y-2">

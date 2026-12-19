@@ -39,7 +39,13 @@ import {
   StudioModal,
   StudioSelect,
 } from '../../components/ui/Primitives';
-import { FloralSprigAccent, FlowerAccent } from '../../components/ui/Accents';
+import {
+  ButterflyAccent,
+  FloralSprigAccent,
+  FlowerAccent,
+  FlowerBouquetAccent,
+  LavenderBlossomAccent,
+} from '../../components/ui/Accents';
 
 export function InteriorStudioModule() {
   const {
@@ -230,12 +236,15 @@ export function InteriorStudioModule() {
     <div className="space-y-4">
       {/* Top Interior Studio Header */}
       <section className="relative overflow-hidden studio-card p-4 sm:p-5 space-y-4">
-        <FloralSprigAccent className="pointer-events-none absolute -top-2 right-4 w-24 h-16 opacity-25 hidden md:block" />
+        <FloralSprigAccent className="pointer-events-none absolute -top-2 right-4 w-28 h-18 opacity-35 hidden md:block" />
+        <FlowerBouquetAccent className="pointer-events-none absolute -bottom-3 -left-2 w-24 h-18 opacity-30 hidden sm:block" />
+        <LavenderBlossomAccent className="pointer-events-none absolute top-2 right-32 w-7 h-7 opacity-45 hidden lg:block" />
         <div className="relative flex flex-wrap items-start justify-between gap-4">
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h1 className="text-3xl font-bold text-[var(--studio-plum)]">Interior Studio</h1>
-              <FlowerAccent className="w-5 h-5 opacity-85 shrink-0" />
+              <FlowerAccent className="w-5 h-5 opacity-90 shrink-0" />
+              <ButterflyAccent className="studio-butterfly-float-alt w-7 h-6 opacity-80 shrink-0" />
               <StudioBadge tone="lavender">
                 {pages.length} Designed Page{pages.length === 1 ? '' : 's'} (Target: {activeProject.pageCount} pp)
               </StudioBadge>

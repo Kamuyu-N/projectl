@@ -36,7 +36,16 @@ import {
   StudioTextarea,
 } from '../../components/ui/Primitives';
 import { CreateProjectModal } from './CreateProjectModal';
-import { FloralSprigAccent, LavenderBlossomAccent } from '../../components/ui/Accents';
+import {
+  ButterflyAccent,
+  FloralSprigAccent,
+  FloralVineAccent,
+  FlowerAccent,
+  FlowerBouquetAccent,
+  LavenderBlossomAccent,
+  MiniButterflyAccent,
+  SwallowtailButterflyAccent,
+} from '../../components/ui/Accents';
 import { exportProjectPackageBlob, importProjectPackageFile } from '../../lib/transfer/packageManager';
 import { triggerBrowserDownload } from '../../lib/export/download';
 import { formatBytes } from '../../lib/image/analysis';
@@ -181,7 +190,8 @@ export function ProjectsModule() {
         <div>
           <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2">
             Book Projects
-            <LavenderBlossomAccent className="w-6 h-6 opacity-85 shrink-0" />
+            <LavenderBlossomAccent className="w-6 h-6 opacity-90 shrink-0" />
+            <SwallowtailButterflyAccent className="studio-butterfly-float w-7 h-6 opacity-85 shrink-0" />
           </h1>
           <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
             Dedicated workspace for every journal, planner, coloring book, activity book, and illustrated book.
@@ -299,6 +309,25 @@ export function ProjectsModule() {
                 </button>
               );
             })
+          )}
+
+          {/* Soft floral bouquet & butterflies filling empty vertical space beneath short project lists */}
+          {filtered.length > 0 && filtered.length <= 5 && (
+            <div
+              aria-hidden="true"
+              className="pointer-events-none hidden xl:flex flex-col items-center justify-center gap-1.5 pt-5 opacity-85 select-none"
+            >
+              <div className="flex items-center gap-6 -mb-2">
+                <MiniButterflyAccent className="studio-butterfly-float-alt w-7 h-6 opacity-85" />
+                <SwallowtailButterflyAccent className="studio-butterfly-float w-9 h-8 opacity-85" />
+              </div>
+              <div className="flex items-end gap-2">
+                <FlowerAccent className="w-6 h-6 mb-2 opacity-85" />
+                <FlowerBouquetAccent className="w-40 h-32" />
+                <LavenderBlossomAccent className="w-7 h-7 mb-2 opacity-85" />
+              </div>
+              <FloralVineAccent className="w-60 h-9 opacity-80" />
+            </div>
           )}
         </div>
 
@@ -476,7 +505,9 @@ export function ProjectsModule() {
 
               {/* KDP Print & Trim Settings */}
               <div className="relative overflow-hidden p-4 rounded-2xl bg-[var(--studio-cream)] border border-[var(--studio-border-lavender)] space-y-4">
-                <FloralSprigAccent className="pointer-events-none absolute -top-2 right-2 w-24 h-16 opacity-30 hidden sm:block" />
+                <FloralSprigAccent className="pointer-events-none absolute -top-2 right-2 w-28 h-18 opacity-40 hidden sm:block" />
+                <ButterflyAccent className="studio-butterfly-float pointer-events-none absolute top-2 right-28 w-7 h-6 opacity-60 hidden md:block" />
+                <FlowerAccent className="pointer-events-none absolute -bottom-2 left-2 w-6 h-6 opacity-40" />
                 <div className="relative text-sm font-semibold text-[var(--studio-plum)]">
                   KDP Trim Size, Binding &amp; Paper Configuration
                 </div>

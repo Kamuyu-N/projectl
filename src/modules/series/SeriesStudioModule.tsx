@@ -23,7 +23,16 @@ import {
   StudioSelect,
   StudioTextarea,
 } from '../../components/ui/Primitives';
-import { ButterflyAccent, LavenderBlossomAccent } from '../../components/ui/Accents';
+import {
+  ButterflyAccent,
+  FloralSprigAccent,
+  FloralVineAccent,
+  FlowerAccent,
+  FlowerBouquetAccent,
+  LavenderBlossomAccent,
+  MiniButterflyAccent,
+  SwallowtailButterflyAccent,
+} from '../../components/ui/Accents';
 
 function CharacterRefThumb({
   asset,
@@ -248,7 +257,8 @@ export function SeriesStudioModule() {
         <div>
           <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2">
             Series Studio
-            <ButterflyAccent className="w-7 h-6 rotate-6 opacity-85 shrink-0" />
+            <ButterflyAccent className="studio-butterfly-float w-7 h-6 opacity-90 shrink-0" />
+            <LavenderBlossomAccent className="w-6 h-6 opacity-85 shrink-0" />
           </h1>
           <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
             Maintain cohesive palettes, multi-font combinations, character references, cover layouts, and design rules across every book in a series.
@@ -312,6 +322,24 @@ export function SeriesStudioModule() {
                 </button>
               );
             })}
+
+            {seriesProfiles.length <= 4 && (
+              <div
+                aria-hidden="true"
+                className="pointer-events-none hidden xl:flex flex-col items-center justify-center gap-1.5 pt-5 opacity-85 select-none"
+              >
+                <div className="flex items-center gap-6 -mb-2">
+                  <MiniButterflyAccent className="studio-butterfly-float-alt w-7 h-6 opacity-85" />
+                  <SwallowtailButterflyAccent className="studio-butterfly-float w-9 h-8 opacity-85" />
+                </div>
+                <div className="flex items-end gap-2">
+                  <FlowerAccent className="w-6 h-6 mb-2 opacity-85" />
+                  <FlowerBouquetAccent className="w-40 h-32" />
+                  <LavenderBlossomAccent className="w-7 h-7 mb-2 opacity-85" />
+                </div>
+                <FloralVineAccent className="w-60 h-9 opacity-80" />
+              </div>
+            )}
           </div>
 
           {/* Right Active Series Editor */}
@@ -502,7 +530,9 @@ export function SeriesStudioModule() {
 
               {/* Cover Template Capture & Decorative Elements */}
               <div className="relative overflow-hidden p-4 rounded-2xl bg-[var(--studio-blush)]/45 border border-[var(--studio-border-pink)] flex flex-wrap items-center justify-between gap-3">
-                <LavenderBlossomAccent className="pointer-events-none absolute -bottom-2 right-2 w-10 h-10 opacity-35" />
+                <LavenderBlossomAccent className="pointer-events-none absolute -bottom-2 right-2 w-10 h-10 opacity-45" />
+                <FloralSprigAccent className="pointer-events-none absolute -top-2 right-20 w-24 h-16 opacity-35 hidden sm:block" />
+                <MiniButterflyAccent className="studio-butterfly-float-alt pointer-events-none absolute top-1 left-2 w-5 h-4 opacity-55" />
                 <div className="relative space-y-0.5">
                   <div className="text-sm font-semibold text-[var(--studio-plum)] flex items-center gap-2">
                     <Layers className="w-4 h-4 text-[var(--studio-rose)]" />

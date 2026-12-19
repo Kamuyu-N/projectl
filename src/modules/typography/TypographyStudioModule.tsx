@@ -22,7 +22,16 @@ import {
   StudioSelect,
   StudioTextarea,
 } from '../../components/ui/Primitives';
-import { FloralSprigAccent, MiniButterflyAccent } from '../../components/ui/Accents';
+import {
+  ButterflyAccent,
+  FloralGarlandDivider,
+  FloralSprigAccent,
+  FlowerAccent,
+  FlowerBouquetAccent,
+  LavenderBlossomAccent,
+  MiniButterflyAccent,
+  SwallowtailButterflyAccent,
+} from '../../components/ui/Accents';
 
 export function TypographyStudioModule() {
   const {
@@ -202,7 +211,11 @@ export function TypographyStudioModule() {
     <div className="space-y-7">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h1 className="text-3xl font-bold text-[var(--studio-plum)]">Typography Studio</h1>
+          <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2">
+            Typography Studio
+            <FlowerAccent className="w-6 h-6 opacity-85 shrink-0" />
+            <SwallowtailButterflyAccent className="studio-butterfly-float w-7 h-6 opacity-85 shrink-0" />
+          </h1>
           <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
             Mix multiple commercial-safe fonts across titles, subtitles, author names, and interior pages—with real PDF embedding verification.
           </p>
@@ -276,8 +289,12 @@ export function TypographyStudioModule() {
 
           {/* Live Feminine Book Cover Mockup Card */}
           <div className="relative overflow-hidden lg:col-span-7 rounded-3xl border border-[var(--studio-border-pink)] bg-gradient-to-br from-[#FDF8FA] via-[#FCEBF1] to-[#F3EEFB] p-8 flex flex-col items-center justify-center text-center space-y-3 shadow-inner">
-            <MiniButterflyAccent className="pointer-events-none absolute top-4 right-5 w-9 h-8 rotate-12 opacity-70" />
-            <FloralSprigAccent className="pointer-events-none absolute -bottom-2 left-2 w-28 h-20 opacity-45" />
+            <LavenderBlossomAccent className="pointer-events-none absolute top-4 left-5 w-9 h-9 opacity-65" />
+            <ButterflyAccent className="studio-butterfly-float-alt pointer-events-none absolute top-12 left-10 w-8 h-7 opacity-60" />
+            <MiniButterflyAccent className="studio-butterfly-float pointer-events-none absolute top-4 right-5 w-10 h-9 opacity-80" />
+            <FlowerAccent className="pointer-events-none absolute top-14 right-10 w-6 h-6 opacity-65" />
+            <FloralSprigAccent className="pointer-events-none absolute -bottom-2 left-2 w-32 h-22 opacity-55" />
+            <FlowerBouquetAccent className="pointer-events-none absolute -bottom-3 right-2 w-36 h-26 -scale-x-100 opacity-55" />
             <div
               className="text-sm uppercase tracking-[0.22em] text-[var(--studio-lilac-deep)]"
               style={{ fontFamily: `"${authorFont}", sans-serif` }}
@@ -314,6 +331,7 @@ export function TypographyStudioModule() {
       </section>
 
       {/* Saved Reusable Typography Presets */}
+      <FloralGarlandDivider className="opacity-85" />
       <section className="space-y-3.5">
         <h2 className="text-2xl font-semibold text-[var(--studio-plum)]">
           Reusable Typography Presets ({typographyPresets.length})

@@ -229,12 +229,334 @@
   }
 }
 
+@keyframes studioGentleFloatAlt {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-10deg);
+  }
+  50% {
+    transform: translateY(-4px) rotate(-5deg);
+  }
+}
+
 .studio-butterfly-float {
   animation: studioGentleFloat 5.5s ease-in-out infinite;
 }
 
+.studio-butterfly-float-alt {
+  animation: studioGentleFloatAlt 6.4s ease-in-out infinite;
+}
+
+/* Soft botanical pastel wallpaper backdrop (subtle pink blossoms & tiny lilac dots) */
+.studio-floral-bg {
+  background-color: var(--studio-bg);
+  background-image:
+    radial-gradient(circle at 18% 22%, rgba(249, 177, 211, 0.14) 0, rgba(249, 177, 211, 0.14) 3px, transparent 3.5px),
+    radial-gradient(circle at 82% 28%, rgba(201, 180, 236, 0.16) 0, rgba(201, 180, 236, 0.16) 3.5px, transparent 4px),
+    radial-gradient(circle at 52% 72%, rgba(249, 177, 211, 0.12) 0, rgba(249, 177, 211, 0.12) 2.5px, transparent 3px),
+    radial-gradient(circle at 26% 78%, rgba(224, 211, 245, 0.16) 0, rgba(224, 211, 245, 0.16) 3px, transparent 3.5px);
+  background-size: 160px 160px;
+}
+
+/* Cursive Letter Stationery & 3D Opening Envelope Animations */
+.font-letter-cursive {
+  font-family: "Dancing Script", cursive;
+}
+
+.font-letter-signature {
+  font-family: "Great Vibes", "Dancing Script", cursive;
+}
+
+.letter-ruled-paper {
+  background-color: #FFFDF9;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 35px,
+    rgba(238, 111, 174, 0.18) 35px,
+    rgba(238, 111, 174, 0.18) 36px
+  );
+  background-position: 0 6px;
+}
+
+.letter-envelope-scene {
+  perspective: 1100px;
+}
+
+@keyframes studioEnvelopeAppear {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes studioEnvelopeFlapOpen {
+  0% {
+    transform: rotateX(0deg);
+  }
+  100% {
+    transform: rotateX(-176deg);
+  }
+}
+
+@keyframes studioEnvelopeFlapClose {
+  0% {
+    transform: rotateX(-176deg);
+  }
+  100% {
+    transform: rotateX(0deg);
+  }
+}
+
+@keyframes studioWaxSealPop {
+  0% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1.16);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -68%) scale(0.6);
+  }
+}
+
+@keyframes studioWaxSealStamp {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -68%) scale(1.45);
+  }
+  70% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+@keyframes studioLetterSlideOut {
+  0% {
+    opacity: 0.7;
+    transform: translateY(38px) scale(0.92);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(-64px) scale(1);
+  }
+}
+
+@keyframes studioLetterSlideIn {
+  0% {
+    opacity: 1;
+    transform: translateY(-54px) scale(1);
+  }
+  100% {
+    opacity: 0.35;
+    transform: translateY(36px) scale(0.92);
+  }
+}
+
+@keyframes studioLetterUnfold {
+  0% {
+    opacity: 0;
+    transform: translateY(32px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.studio-envelope-appear {
+  animation: studioEnvelopeAppear 0.28s ease-out forwards;
+}
+
+.studio-envelope-flap-open {
+  transform-origin: top center;
+  animation: studioEnvelopeFlapOpen 0.52s cubic-bezier(0.32, 0.72, 0, 1) 0.12s forwards;
+}
+
+.studio-envelope-flap-close {
+  transform-origin: top center;
+  transform: rotateX(-176deg);
+  animation: studioEnvelopeFlapClose 0.48s cubic-bezier(0.32, 0.72, 0, 1) 0.28s forwards;
+}
+
+.studio-wax-seal-pop {
+  animation: studioWaxSealPop 0.34s ease-out 0.08s forwards;
+}
+
+.studio-wax-seal-stamp {
+  opacity: 0;
+  animation: studioWaxSealStamp 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.68s forwards;
+}
+
+.studio-letter-slide-out {
+  transform: translateY(38px) scale(0.92);
+  animation: studioLetterSlideOut 0.52s cubic-bezier(0.22, 1, 0.36, 1) 0.42s forwards;
+}
+
+.studio-letter-slide-in {
+  animation: studioLetterSlideIn 0.38s ease-in forwards;
+}
+
+.studio-letter-unfold {
+  animation: studioLetterUnfold 0.42s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes studioSquirrelTail {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  35% {
+    transform: rotate(-6deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+
+@keyframes studioSquirrelBob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-2.2px);
+  }
+}
+
+@keyframes studioSquirrelHead {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  45% {
+    transform: rotate(2.5deg);
+  }
+  75% {
+    transform: rotate(-1.5deg);
+  }
+}
+
+@keyframes studioSquirrelEar {
+  0%,
+  84%,
+  100% {
+    transform: rotate(0deg);
+  }
+  88% {
+    transform: rotate(-9deg);
+  }
+  92% {
+    transform: rotate(2deg);
+  }
+  96% {
+    transform: rotate(-5deg);
+  }
+}
+
+@keyframes studioSquirrelBlink {
+  0%,
+  90%,
+  96%,
+  100% {
+    transform: scaleY(1);
+  }
+  93% {
+    transform: scaleY(0.1);
+  }
+}
+
+@keyframes studioSparklePulse {
+  0%,
+  100% {
+    opacity: 0.45;
+    transform: scale(0.88);
+  }
+  50% {
+    opacity: 0.95;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes studioFlowerSway {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  50% {
+    transform: rotate(2.5deg);
+  }
+}
+
+.studio-squirrel-tail {
+  transform-box: fill-box;
+  transform-origin: 85% 92%;
+  animation: studioSquirrelTail 3.4s ease-in-out infinite;
+}
+
+.studio-squirrel-body {
+  animation: studioSquirrelBob 3.1s ease-in-out infinite;
+}
+
+.studio-squirrel-head {
+  transform-box: fill-box;
+  transform-origin: 50% 85%;
+  animation: studioSquirrelHead 4.4s ease-in-out infinite;
+}
+
+.studio-squirrel-ear {
+  transform-box: fill-box;
+  transform-origin: 65% 88%;
+  animation: studioSquirrelEar 5.2s ease-in-out infinite;
+}
+
+.studio-squirrel-eyes {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: studioSquirrelBlink 4.6s ease-in-out infinite;
+}
+
+.studio-sparkle-pulse {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation: studioSparklePulse 2.8s ease-in-out infinite;
+}
+
+.studio-flower-sway {
+  transform-box: fill-box;
+  transform-origin: 50% 95%;
+  animation: studioFlowerSway 5.8s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .studio-butterfly-float {
+  .studio-butterfly-float,
+  .studio-butterfly-float-alt,
+  .studio-squirrel-tail,
+  .studio-squirrel-body,
+  .studio-squirrel-head,
+  .studio-squirrel-ear,
+  .studio-squirrel-eyes,
+  .studio-sparkle-pulse,
+  .studio-flower-sway,
+  .studio-envelope-appear,
+  .studio-envelope-flap-open,
+  .studio-envelope-flap-close,
+  .studio-wax-seal-pop,
+  .studio-wax-seal-stamp,
+  .studio-letter-slide-out,
+  .studio-letter-slide-in,
+  .studio-letter-unfold {
     animation: none;
   }
 }

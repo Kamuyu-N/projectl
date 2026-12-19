@@ -4,7 +4,10 @@ import {
   ButterflyAccent,
   FloralSprigAccent,
   FlowerAccent,
+  FlowerBouquetAccent,
   LavenderBlossomAccent,
+  MiniButterflyAccent,
+  SwallowtailButterflyAccent,
 } from './Accents';
 
 interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
@@ -142,7 +145,11 @@ export function StudioModal({
       >
         <div className="relative overflow-hidden flex items-start justify-between gap-4 px-6 py-5 bg-[var(--studio-cream)] border-b border-[var(--studio-border-pink)]">
           {!blocking && (
-            <FloralSprigAccent className="pointer-events-none absolute -bottom-2 right-12 w-24 h-16 opacity-35" />
+            <>
+              <FloralSprigAccent className="pointer-events-none absolute -bottom-2 right-12 w-24 h-16 opacity-45" />
+              <MiniButterflyAccent className="pointer-events-none absolute top-2 right-14 w-6 h-5 rotate-12 opacity-70" />
+              <FlowerAccent className="pointer-events-none absolute -bottom-1 left-2 w-6 h-6 opacity-35" />
+            </>
           )}
           <div className="relative">
             <h2 className="text-2xl font-semibold text-[var(--studio-plum)]">{title}</h2>
@@ -237,10 +244,13 @@ export function EmptyState({
 }) {
   return (
     <div className="relative overflow-hidden studio-card-cream p-10 text-center flex flex-col items-center justify-center">
-      <FlowerAccent className="pointer-events-none absolute top-3 right-4 w-8 h-8 opacity-60" />
-      <LavenderBlossomAccent className="pointer-events-none absolute bottom-3 right-5 w-7 h-7 opacity-45" />
-      <ButterflyAccent className="pointer-events-none absolute bottom-3 left-5 w-10 h-9 -rotate-12 opacity-60" />
-      <FloralSprigAccent className="pointer-events-none absolute -top-1 left-2 w-20 h-14 -scale-x-100 opacity-35" />
+      <FlowerAccent className="pointer-events-none absolute top-3 right-4 w-8 h-8 opacity-75" />
+      <SwallowtailButterflyAccent className="studio-butterfly-float pointer-events-none absolute top-4 right-14 w-9 h-8 opacity-70" />
+      <FlowerBouquetAccent className="pointer-events-none absolute -bottom-3 right-2 w-28 h-22 -scale-x-100 opacity-50" />
+      <LavenderBlossomAccent className="pointer-events-none absolute bottom-10 right-6 w-6 h-6 opacity-60" />
+      <ButterflyAccent className="studio-butterfly-float-alt pointer-events-none absolute bottom-3 left-5 w-11 h-10 opacity-70" />
+      <MiniButterflyAccent className="pointer-events-none absolute top-4 left-12 w-6 h-5 -rotate-12 opacity-65" />
+      <FloralSprigAccent className="pointer-events-none absolute -top-1 left-2 w-24 h-16 -scale-x-100 opacity-45" />
       <div className="w-14 h-14 rounded-2xl bg-[var(--studio-blush)] text-[var(--studio-rose)] flex items-center justify-center mb-4 border border-[var(--studio-border-pink)]">
         {icon ?? <Sparkles className="w-6 h-6" />}
       </div>

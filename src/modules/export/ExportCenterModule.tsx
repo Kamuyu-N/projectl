@@ -41,7 +41,15 @@ import {
   StudioInput,
   StudioSelect,
 } from '../../components/ui/Primitives';
-import { MiniButterflyAccent } from '../../components/ui/Accents';
+import {
+  ButterflyAccent,
+  FloralVineAccent,
+  FlowerAccent,
+  FlowerBouquetAccent,
+  LavenderBlossomAccent,
+  MiniButterflyAccent,
+  SwallowtailButterflyAccent,
+} from '../../components/ui/Accents';
 
 type ExportScope =
   | 'cover-full-wrap'
@@ -498,7 +506,8 @@ export function ExportCenterModule() {
         <div>
           <h1 className="text-3xl font-bold text-[var(--studio-plum)] flex items-center gap-2">
             Export Center
-            <MiniButterflyAccent className="w-6 h-5 -rotate-6 opacity-80 shrink-0" />
+            <MiniButterflyAccent className="studio-butterfly-float-alt w-6 h-5 opacity-85 shrink-0" />
+            <LavenderBlossomAccent className="w-6 h-6 opacity-85 shrink-0" />
           </h1>
           <p className="text-sm text-[var(--studio-plum-secondary)] mt-0.5">
             Generate real KDP print-ready PDFs (with embedded fonts), 300 DPI PNG/JPEG/WebP files, batch ZIP bundles, and iPad ↔ Desktop project packages.
@@ -807,6 +816,22 @@ export function ExportCenterModule() {
                 ))}
               </div>
             )}
+          </div>
+
+          <div
+            aria-hidden="true"
+            className="pointer-events-none hidden xl:flex flex-col items-center justify-center gap-1.5 pt-2 opacity-80 select-none"
+          >
+            <div className="flex items-center gap-6 -mb-2">
+              <ButterflyAccent className="studio-butterfly-float w-8 h-7 opacity-80" />
+              <SwallowtailButterflyAccent className="studio-butterfly-float-alt w-8 h-7 opacity-80" />
+            </div>
+            <div className="flex items-end gap-2">
+              <FlowerAccent className="w-6 h-6 mb-2 opacity-85" />
+              <FlowerBouquetAccent className="w-36 h-28" />
+              <LavenderBlossomAccent className="w-7 h-7 mb-2 opacity-85" />
+            </div>
+            <FloralVineAccent className="w-56 h-8 opacity-75" />
           </div>
         </aside>
       </div>
